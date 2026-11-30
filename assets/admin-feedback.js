@@ -27,6 +27,7 @@
    item.append(head);
    if(row.groups?.length)item.append(element('p','Groups: '+row.groups.map(g=>groups[g]||g).join(', '),'admin-feedback-groups'));
    item.append(answer('What’s working well',row.working),answer('What could be better',row.better));
+   if(row.events)item.append(answer('Events wished for 2027',row.events));
    const contact=[row.name,row.phone,row.email].filter(Boolean);
    const id=element('p',undefined,'admin-feedback-contact');
    if(contact.length){id.append('Left contact details: '+[row.name,row.phone].filter(Boolean).join(' · ')+(row.email&&(row.name||row.phone)?' · ':''));if(row.email){const mail=element('a',row.email);mail.href='mailto:'+row.email+'?subject='+encodeURIComponent('About your feedback to Girls in Luxembourg');id.append(mail)}}
