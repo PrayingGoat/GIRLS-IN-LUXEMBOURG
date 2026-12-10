@@ -11,24 +11,7 @@ const feedbackHandler = require('./api/feedback.js');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const args = process.argv;
 const port = Number(process.env.PORT || (args.includes('--port') && args[args.indexOf('--port') + 1]) || 5173);
-// Resilience testing only: ?slow=<ms> delays every response on THIS local dev server.
-// Never active in production (Vercel does not run this file, and it is skipped unless
-// NODE_ENV is non-production). See lib/slow.cjs.
-const { slowFor } = require('./lib/slow.cjs');
-const slowEnabled = process.env.NODE_ENV !== 'production';
-const server = http.createServer((req, res) => {
-  if (slowEnabled) {
-    const { delay, setCookie } = slowFor(new URL(req.url, 'http://localhost'), req.headers.cookie);
-    if (setCookie) res.setHeader('Set-Cookie', setCookie);
-    if (delay > 0) {
-      res.setHeader('X-Slow-Mode', String(delay));
-      setTimeout(() => handle(req, res), delay);
-      return;
-    }
-  }
-  handle(req, res);
-});
-function handle(req, res) {
+http.createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { res.writeHead(400).end(); return; }
   // Like the production build: an image file is served directly; the database only answers for a missing file.
@@ -61,5 +44,4 @@ function handle(req, res) {
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
     res.end(data);
   });
-}
-server.listen(port, '127.0.0.1', () => console.log(`Girls in Luxembourg — http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`Girls in Luxembourg — http://localhost:${port}`));

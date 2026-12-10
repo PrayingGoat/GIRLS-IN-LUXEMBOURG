@@ -50,16 +50,6 @@ Les vérifications utilisent Playwright et Microsoft Edge installé localement. 
 
 Les outils Playwright et Sharp servent uniquement au développement. Ils ne sont ni chargés par les visiteurs, ni inclus dans `dist/`.
 
-### Mode lent (tests de résistance)
-
-Le serveur de développement (`npm run dev`) peut ralentir volontairement ses réponses pour tester la résistance du site. Ce mode est **désactivé par défaut** et **n'affecte jamais le site en ligne** : la production tourne sur Vercel, qui n'exécute pas `server.cjs`, et le code est ignoré dès que `NODE_ENV=production`. Voir `lib/slow.cjs`.
-
-- Activer : ouvrir n'importe quelle page avec `?slow=<millisecondes>`, par exemple `http://localhost:5173/?slow=300000` pour 5 minutes. Le choix est mémorisé dans un cookie, donc chaque clic et chaque appel API suivant subit le même délai.
-- Désactiver : `?slow=0` efface le cookie et rétablit la vitesse normale.
-- Le délai est plafonné à 5 minutes.
-
-On observe ainsi : les écrans de chargement, les délais d'expiration des formulaires (20 s, avec un message d'erreur clair et le bouton réactivé), la récupération immédiate après `?slow=0`, et le fait qu'un envoi interrompu ne crée pas de doublon.
-
 ## Mise à jour
 
 Le contenu et les chiffres sont un instantané des sources consultées le 29 septembre 2026. Ils ne se synchronisent pas automatiquement avec Notion. Modifier `index.html` pour actualiser les textes, les chiffres ou les liens ; `styles.css` pour les couleurs et la mise en page ; `app.js` pour les interactions.
